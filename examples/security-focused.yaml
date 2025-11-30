@@ -1,0 +1,29 @@
+# Security-focused organization settings
+
+# Strict member privileges
+member_privileges:
+  default_repository_permission: read
+  members_can_create_repositories: false
+  members_can_fork_private_repositories: false
+  web_commit_signoff_required: true
+
+# Maximum security settings
+security:
+  two_factor_requirement_enabled: true
+  advanced_security_enabled_for_new_repositories: true
+  dependabot_alerts_enabled_for_new_repositories: true
+  dependabot_security_updates_enabled_for_new_repositories: true
+  dependency_graph_enabled_for_new_repositories: true
+  secret_scanning_enabled_for_new_repositories: true
+  secret_scanning_push_protection_enabled_for_new_repositories: true
+
+# Restricted Actions
+actions:
+  enabled_repositories: all
+  allowed_actions: selected
+  github_owned_allowed: true
+  verified_allowed: false
+  patterns_allowed:
+    - "actions/*"
+  default_workflow_permissions: read
+  can_approve_pull_request_reviews: false

@@ -1,0 +1,25 @@
+# Binaries
+gh-oset
+gh-oset-*
+*.exe
+
+# Test coverage
+coverage.out
+coverage.html
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Go
+vendor/
+
+# Dist
+dist/
+.claude

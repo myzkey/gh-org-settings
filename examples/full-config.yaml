@@ -1,0 +1,72 @@
+# Full organization settings configuration example
+
+# Organization profile settings
+profile:
+  name: "Example Organization"
+  description: "An example organization for demonstrating gh-oset"
+  email: "contact@example.com"
+  company: "Example Inc."
+  location: "San Francisco, CA"
+  blog: "https://example.com"
+  twitter_username: "example"
+  has_organization_projects: true
+  has_repository_projects: true
+
+# Member privileges
+member_privileges:
+  default_repository_permission: read
+  members_can_create_repositories: true
+  members_can_create_public_repositories: true
+  members_can_create_private_repositories: true
+  members_can_create_internal_repositories: false
+  members_can_create_pages: true
+  members_can_create_public_pages: true
+  members_can_create_private_pages: true
+  members_can_fork_private_repositories: false
+  web_commit_signoff_required: false
+
+# Security settings
+security:
+  two_factor_requirement_enabled: true
+  advanced_security_enabled_for_new_repositories: false
+  dependabot_alerts_enabled_for_new_repositories: true
+  dependabot_security_updates_enabled_for_new_repositories: true
+  dependency_graph_enabled_for_new_repositories: true
+  secret_scanning_enabled_for_new_repositories: true
+  secret_scanning_push_protection_enabled_for_new_repositories: true
+
+# GitHub Actions settings
+actions:
+  enabled_repositories: all
+  allowed_actions: selected
+  github_owned_allowed: true
+  verified_allowed: true
+  patterns_allowed:
+    - "actions/*"
+    - "github/*"
+    - "my-org/*"
+  default_workflow_permissions: read
+  can_approve_pull_request_reviews: false
+
+# GitHub Copilot settings
+copilot:
+  seat_management_setting: enabled_for_all
+
+# Organization webhooks
+webhooks:
+  - name: ci-webhook
+    url: https://ci.example.com/webhook
+    content_type: json
+    active: true
+    events:
+      - push
+      - pull_request
+      - pull_request_review
+
+  - name: security-webhook
+    url: https://security.example.com/webhook
+    content_type: json
+    active: true
+    events:
+      - repository_vulnerability_alert
+      - secret_scanning_alert
